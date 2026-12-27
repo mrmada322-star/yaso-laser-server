@@ -1,10 +1,14 @@
 {
   "name": "yaso-laser-server",
   "version": "1.0.0",
-  "description": "YASO LASER multiplayer game server",
+  "private": true,
+  "description": "YASO LASER real-time room server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "express": "^4.21.2",

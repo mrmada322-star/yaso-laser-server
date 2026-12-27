@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#061326">
+<title>YASO LASER Multiplayer</title>
+<style>
+:root{--cyan:#36dcff;--blue:#287bff;--bg:#061326;--panel:#0b1d36;--line:#24547b;--white:#eaf8ff;--muted:#9bbbd2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% 0%,#12396a 0%,#07172e 48%,#030a16 100%);min-height:100dvh}
+button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}
+.app{max-width:520px;margin:auto;min-height:100dvh;padding:18px 15px 28px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{font-size:27px;font-weight:1000;letter-spacing:1px;text-shadow:0 0 16px #00bfff88}.logo span{color:var(--cyan)}
+.tag{border:1px solid #36dcff66;background:#061a31;border-radius:99px;padding:7px 11px;color:var(--cyan);font-size:12px;font-weight:800}
+.card{background:linear-gradient(145deg,rgba(12,43,77,.96),rgba(4,16,35,.97));border:1px solid #3bcfff55;border-radius:21px;padding:17px;margin:13px 0;box-shadow:0 10px 30px #00102055}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 9px;color:#bcecff}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.profile-head{display:flex;align-items:center;gap:13px}
+.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#27d8ff,#235dff);display:grid;place-items:center;color:#031329;font-size:27px;font-weight:900;box-shadow:0 0 22px #1aaeff55}
+.name{font-size:19px;font-weight:900}
+.idbox{margin-top:15px;padding:12px;border-radius:14px;background:#06172b;border:1px solid #36dcff55;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.idnum{font-size:25px;font-weight:1000;letter-spacing:4px;color:var(--cyan);direction:ltr}
+.btn{padding:12px 16px;border-radius:13px;font-weight:900;background:linear-gradient(135deg,#24cfff,#236bff);color:#001327;box-shadow:0 6px 18px #087dff44}
+.btn.secondary{background:#102b4b;color:#eaf8ff;border:1px solid #3abfff66;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+input{width:100%;background:#06172b;border:1px solid #32658c;color:white;border-radius:12px;padding:12px;outline:none;direction:ltr}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #36dcff22}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.tab{padding:10px 5px;border-radius:12px;background:#0b2340;border:1px solid #24547b;color:#b9d8ec;font-weight:800}
+.tab.active{background:#0e4770;border-color:var(--cyan);color:white}
+.page{display:none}.page.active{display:block}
+.friend{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ffffff12;gap:8px}
+.friend:last-child{border:0}.friend small{display:block;color:var(--muted);font-size:11px}
+.status{color:#5ee5ad;font-size:12px}
+.room-code{font-size:27px;letter-spacing:5px;color:var(--cyan);font-weight:1000;direction:ltr;text-align:center;padding:12px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.player{padding:13px;border:1px solid #2d739d;border-radius:13px;background:#071c34;text-align:center}
+.player .avatar{margin:0 auto 8px;width:43px;height:43px;border-radius:50%;font-size:20px}
+.player small{color:var(--muted)}
+.notice{padding:11px;border-radius:12px;background:#071a30;border:1px solid #2c5e82;color:#b9d9ed;font-size:12px;line-height:1.7;margin:12px 0}
+.game{position:relative;overflow:hidden;min-height:68dvh;border-radius:22px;border:1px solid #36dcff66;background:radial-gradient(ellipse at 50% 40%,#164b76,#071a31 55%,#030a16);padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+.game-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.health-wrap{background:#07101d;border:1px solid #36dcff66;border-radius:99px;padding:5px;flex:1}
+.health{height:10px;width:100%;border-radius:99px;background:linear-gradient(90deg,#36dcff,#287bff);transition:width .2s}
+.scene{flex:1;display:grid;place-items:center;position:relative;min-height:280px}
+.holo{width:120px;height:155px;position:relative;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 14px #36dcff)}
+.holo:before{content:"";position:absolute;width:85px;height:85px;border:2px solid var(--cyan);border-radius:50%;box-shadow:0 0 20px #36dcff,inset 0 0 20px #36dcff55;top:7px}
+.holo:after{content:"";position:absolute;width:115px;height:2px;background:#36dcff;box-shadow:0 0 12px #36dcff;top:49px}
+.holo .body{position:absolute;top:83px;width:68px;height:66px;border:2px solid #36dcff;border-radius:30px 30px 12px 12px;background:#36dcff22}
+.holo .head{position:absolute;top:22px;width:42px;height:42px;border:2px solid #b9f7ff;border-radius:50%;background:#36dcff22}
+.cross{position:absolute;width:35px;height:35px;border:1px solid #dffaffaa;border-radius:50%;box-shadow:0 0 12px #00cfff55}
+.cross:before,.cross:after{content:"";position:absolute;background:#dffaffaa}.cross:before{width:1px;height:50px;left:16px;top:-8px}.cross:after{height:1px;width:50px;top:16px;left:-8px}
+.weapon{font-size:44px;text-align:center;filter:drop-shadow(0 0 12px #36dcff)}
+.fire{width:100%;padding:17px;border-radius:16px;background:linear-gradient(135deg,#36dcff,#287bff);color:#031329;font-size:19px;font-weight:1000;box-shadow:0 0 25px #168cff66}
+.game-actions{display:flex;gap:9px;margin-top:10px}.game-actions button{flex:1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#061a31;border:1px solid var(--cyan);padding:10px 15px;border-radius:99px;display:none;z-index:10}
+footer{text-align:center;color:#6f91aa;font-size:11px;padding:18px 0}
+.request{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #ffffff18}
+.request:last-child{border:0}
+.chatbox{height:150px;overflow:auto;background:#06172b;border:1px solid #24547b;border-radius:13px;padding:10px;margin:10px 0}
+.bubble{max-width:85%;padding:8px 11px;border-radius:12px;background:#12385c;margin:7px 0;font-size:13px;line-height:1.6}
+.bubble.me{margin-right:auto;background:#075078}
+.scope-on .scene{background:radial-gradient(circle,#123c60 0%,transparent 58%)}
+.scope-ring{display:none;position:absolute;width:min(76vw,310px);height:min(76vw,310px);border:3px solid #bff8ff;border-radius:50%;box-shadow:0 0 0 999px #02091499,0 0 22px #36dcff;pointer-events:none}
+.scope-on .scope-ring{display:block}
+.scope-ring:before,.scope-ring:after{content:"";position:absolute;background:#bff8ff99}
+.scope-ring:before{width:1px;height:100%;left:50%;top:0}
+.scope-ring:after{height:1px;width:100%;top:50%;left:0}
+.smoke-layer{position:absolute;inset:0;display:none;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#9aa9b8bb 0%,#68788988 30%,transparent 70%);animation:smokeFade 4s forwards}
+@keyframes smokeFade{0%{opacity:0}15%{opacity:1}80%{opacity:.9}100%{opacity:0}}
+.game-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.game-tools .btn{padding:10px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">YASO <span>LASER</span></div><div class="tag">MULTIPLAYER BETA</div></header>
+
+<section id="profilePage" class="page active">
+  <div class="card"><div class="profile-head"><div class="avatar">Y</div><div><div class="name" id="profileName">YASO PLAYER</div><div class="muted">ملف اللاعب</div></div></div>
+  <div class="idbox"><div><div class="muted">معرّف اللاعب ID</div><div class="idnum" id="myId">------</div></div><button class="btn secondary" id="copyId">نسخ ID</button></div>
+  <div style="margin-top:13px" class="row"><input id="nameInput" maxlength="18" placeholder="اكتب اسم اللاعب" style="direction:rtl"><button class="btn" id="saveName">حفظ</button></div></div>
+  <div class="tabs"><button class="tab active" data-page="profilePage">البروفايل</button><button class="tab" data-page="friendsPage">الأصدقاء</button><button class="tab" data-page="roomPage">غرفة اللعب</button></div>
+  <div class="card"><h2>مرحباً بك في YASO LASER</h2><div class="muted">أنشئ ملفك، أضف أصدقاءك باستخدام ID، ثم ادخل غرفة اللعب. يلزم وجود لاعبين على الأقل لبدء الجولة.</div><button class="btn" style="width:100%;margin-top:14px" id="goFriends">إضافة أصدقاء</button></div>
+</section>
+
+<section id="friendsPage" class="page">
+  <div class="tabs"><button class="tab" data-page="profilePage">البروفايل</button><button class="tab active" data-page="friendsPage">الأصدقاء</button><button class="tab" data-page="roomPage">غرفة اللعب</button></div>
+  <div class="card"><h2>إضافة صديق</h2><div class="muted" style="margin-bottom:10px">اكتب ID المكوّن من 6 أرقام الذي أرسله لك صديقك.</div><div class="row"><input id="friendId" inputmode="numeric" maxlength="6" placeholder="مثال: 583192"><button class="btn" id="addFriend">إضافة</button></div><div class="notice">هذه النسخة واجهة تجريبية محلية؛ إضافة ID هنا لا ترسل دعوة حقيقية عبر الإنترنت بعد.</div></div>
+  <div class="card"><h2>قائمة الأصدقاء</h2><div id="friendsList" class="muted">لم تضف أصدقاء بعد.</div></div>
+  <div class="card"><h2>طلبات الصداقة</h2><div id="requestsList" class="muted">لا توجد طلبات جديدة.</div></div>
+  <div class="card"><h2>رسائل الأصدقاء</h2><div class="muted">اختر صديقاً من قائمتك ثم أرسل له رسالة تجريبية.</div>
+  <div class="row" style="margin-top:10px"><input id="messageFriendId" inputmode="numeric" maxlength="6" placeholder="ID الصديق"><input id="messageText" maxlength="160" placeholder="اكتب رسالة..." style="direction:rtl"></div>
+  <button class="btn" id="sendMessage" style="width:100%;margin-top:9px">إرسال الرسالة</button><div id="chatBox" class="chatbox"><div class="muted">لا توجد رسائل بعد.</div></div></div>
+</section>
+
+<section id="roomPage" class="page">
+  <div class="tabs"><button class="tab" data-page="profilePage">البروفايل</button><button class="tab" data-page="friendsPage">الأصدقاء</button><button class="tab active" data-page="roomPage">غرفة اللعب</button></div>
+  <div class="card"><h2>غرفة المباراة</h2><div class="muted">كود الغرفة</div><div class="room-code" id="roomCode">------</div><div class="row"><button class="btn secondary" id="newRoom" style="flex:1">إنشاء غرفة</button><button class="btn secondary" id="copyRoom" style="flex:1">نسخ الكود</button></div></div>
+  <div class="card"><h2>الانضمام إلى غرفة</h2><div class="muted" style="margin-bottom:10px">اكتب كود الغرفة الذي أرسله لك صديقك.</div><div class="row"><input id="joinRoomCode" inputmode="numeric" maxlength="6" placeholder="كود الغرفة من 6 أرقام"><button class="btn" id="joinRoom">انضمام</button></div><div class="notice">في الوضع التجريبي، الغرف محلية على هذا الجهاز. الاتصال بين الأجهزة يحتاج إعداد خدمة أونلاين.</div></div>
+  <div class="card"><h2>اللاعبون <span id="playerCount" class="status">1/8</span></h2><div class="players" id="players"></div><div class="notice" id="roomNotice">الغرفة تستوعب حتى 8 لاعبين، ولا تبدأ المباراة إلا بوجود لاعبين على الأقل.</div><button class="btn" id="startGame" style="width:100%" disabled>ابدأ المباراة</button></div>
+</section>
+
+<section id="gamePage" class="page">
+  <div class="game"><div class="game-top"><div><div class="muted">صحتك الافتراضية</div><b id="hpText">280 / 280</b></div><div class="health-wrap"><div class="health" id="healthBar"></div></div><div class="tag">الوقت <b id="gameTime">60</b></div></div>
+  <div class="scene" id="gameScene"><div class="holo"><div class="head"></div><div class="body"></div></div><div class="cross"></div><div class="scope-ring"></div><div class="smoke-layer" id="smokeLayer"></div></div>
+  <div><div class="weapon">🔫</div><div class="game-tools"><button class="btn secondary" id="scopeBtn">🔍 فتح السكوب</button><button class="btn secondary" id="damageGrenade">💥 قنبلة تدريب 100</button><button class="btn secondary" id="smokeGrenade">☁️ قنبلة دخان</button></div>
+  <button class="fire" id="fireBtn">إطلاق ليزر افتراضي</button><div class="game-actions"><button class="btn secondary" id="moveLeft">◀ تحريك</button><button class="btn secondary" id="moveRight">تحريك ▶</button><button class="btn secondary" id="exitGame">خروج</button></div></div></div>
+  <div class="notice">ساحة تدريب خيالية: الأهداف والشخصيات افتراضية وليست أشخاصاً حقيقيين.</div>
+</section>
+
+<footer>YASO LASER · غرف تدريب · حتى 8 لاعبين</footer>
+</div><div class="toast" id="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+const $=id=>document.getElementById(id);
+const rand6=()=>String(Math.floor(100000+Math.random()*900000));
+let myId=localStorage.getItem('yaso_id')||rand6();
+let playerName=localStorage.getItem('yaso_name')||'YASO PLAYER';
+let friends=JSON.parse(localStorage.getItem('yaso_friends')||'[]');
+let roomCode='',roomPlayers=[],hp=280,seconds=60,clock=null,requests=[],messages=[],scopeOpen=false;
+let isHost=false, socket=null, connected=false, startingRoom=false;
+
+$('myId').textContent=myId;$('profileName').textContent=playerName;$('nameInput').value=playerName;
+localStorage.setItem('yaso_id',myId);
+
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id))}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('goFriends').onclick=()=>showPage('friendsPage');
+
+function renderFriends(){
+ $('friendsList').innerHTML='';
+ if(!friends.length){$('friendsList').textContent='لم تضف أصدقاء بعد.';return}
+ friends.forEach(id=>{
+  let d=document.createElement('div');d.className='friend';
+  let info=document.createElement('div');let b=document.createElement('b');b.textContent='لاعب '+id;
+  let sm=document.createElement('small');sm.textContent='ID: '+id;info.append(b,sm);
+  let actions=document.createElement('div');actions.className='row';
+  let msg=document.createElement('button');msg.className='btn secondary';msg.textContent='مراسلة';
+  msg.onclick=()=>{$('messageFriendId').value=id;$('messageText').focus()};
+  let invite=document.createElement('button');invite.className='btn secondary';invite.textContent='دعوة';
+  invite.onclick=()=>{if(!roomCode)return toast('أنشئ غرفة أولاً');toast('ابعت كود الغرفة لصديقك: '+roomCode)};
+  actions.append(msg,invite);d.append(info,actions);$('friendsList').appendChild(d)
+ });
+}
+function renderMessages(){
+ let box=$('chatBox');box.innerHTML='';
+ if(!messages.length){box.textContent='لا توجد رسائل بعد.';return}
+ messages.forEach(m=>{let b=document.createElement('div');b.className='bubble'+(m.mine?' me':'');b.textContent=(m.mine?'أنت: ':m.name+': ')+m.text;box.appendChild(b)});
+ box.scrollTop=box.scrollHeight
+}
+function renderRequests(){
+ let box=$('requestsList');box.innerHTML='';
+ if(!requests.length){box.textContent='لا توجد طلبات جديدة.';return}
+ requests.forEach(id=>{
+  let row=document.createElement('div');row.className='request';
+  let label=document.createElement('b');label.textContent='طلب صداقة من '+id;
+  let accept=document.createElement('button');accept.className='btn';accept.textContent='قبول';
+  accept.onclick=()=>{if(!friends.includes(id))friends.push(id);requests=requests.filter(x=>x!==id);localStorage.setItem('yaso_friends',JSON.stringify(friends));renderFriends();renderRequests();toast('تم قبول الطلب على هذا الجهاز')};
+  row.append(label,accept);box.appendChild(row)
+ })
+}
+$('addFriend').onclick=()=>{
+ let id=$('friendId').value.trim();
+ if(!/^\d{6}$/.test(id))return toast('اكتب ID صحيحاً من 6 أرقام');
+ if(id===myId)return toast('لا يمكنك إضافة ID الخاص بك');
+ if(friends.includes(id))return toast('هذا اللاعب موجود بالفعل');
+ if(socket&&connected) socket.emit('friend:request',{toPlayerId:id});
+ else { requests.push(id);renderRequests(); }
+ $('friendId').value='';
+};
+$('sendMessage').onclick=()=>{
+ let id=$('messageFriendId').value.trim(),text=$('messageText').value.trim();
+ if(!/^\d{6}$/.test(id))return toast('اكتب ID صحيحاً من 6 أرقام');
+ if(!friends.includes(id))return toast('أضف اللاعب إلى الأصدقاء أولاً');
+ if(!text)return toast('اكتب رسالة أولاً');
+ if(!socket||!connected)return toast('السيرفر غير متصل');
+ socket.emit('friend:message',{toPlayerId:id,text});
+ $('messageText').value='';
+};
+
+function renderRoom(){
+ $('roomCode').textContent=roomCode||'------';
+ $('playerCount').textContent=roomPlayers.length+'/8';
+ $('players').innerHTML='';
+ roomPlayers.forEach((p,i)=>{
+  let d=document.createElement('div');d.className='player';
+  let avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=i===0?'Y':'★';
+  let b=document.createElement('b');b.textContent=p.name||'لاعب';
+  let br=document.createElement('br');let small=document.createElement('small');small.textContent=(p.playerId===myId?'أنت':(p.host?'صاحب الغرفة':'لاعب'))+' · متصل';
+  d.append(avatar,b,br,small);$('players').appendChild(d)
+ });
+ let ready=roomPlayers.length>=2;
+ $('startGame').disabled=!(ready&&isHost&&connected);
+ $('roomNotice').textContent=!connected?'السيرفر غير متصل. افتح اللعبة من رابط الاستضافة بعد تشغيل السيرفر.':
+  roomPlayers.length<2?'لا يمكن بدء المباراة بلاعب واحد. انتظر انضمام لاعب آخر.':(isHost?'الغرفة جاهزة. يمكنك بدء المباراة الآن.':'الغرفة جاهزة. انتظر صاحب الغرفة ليبدأ المباراة.');
+}
+function clearRoom(){
+ roomCode='';roomPlayers=[];isHost=false;renderRoom();
+}
+function connectServer(){
+ try{
+  socket=io({transports:['websocket','polling']});
+  socket.on('connect',()=>{
+   connected=true;
+   socket.emit('player:register',{playerId:myId,name:playerName});
+   $('roomNotice').textContent='متصل بالسيرفر. أنشئ غرفة أو أدخل كود صديقك.';
+   renderRoom();
+  });
+  socket.on('disconnect',()=>{
+   connected=false;
+   $('roomNotice').textContent='انقطع الاتصال بالسيرفر. جاري إعادة الاتصال...';
+   renderRoom();
+  });
+  socket.on('connect_error',()=>{connected=false;renderRoom()});
+  socket.on('room:created',data=>{roomCode=data.code;roomPlayers=data.players;isHost=true;renderRoom();toast('تم إنشاء الغرفة: '+roomCode)});
+  socket.on('room:joined',data=>{roomCode=data.code;roomPlayers=data.players;isHost=data.hostPlayerId===myId;renderRoom();toast('انضممت للغرفة')});
+  socket.on('room:update',data=>{
+   if(data.code!==roomCode)return;
+   roomPlayers=data.players;isHost=data.hostPlayerId===myId;renderRoom();
+  });
+  socket.on('room:error',msg=>toast(msg));
+  socket.on('game:start',()=>{startingRoom=true;showPage('gamePage');startRound();toast('بدأت المباراة!')});
+  socket.on('friend:request',data=>{requests.push(data.fromPlayerId);renderRequests();toast('طلب صداقة جديد من '+data.fromPlayerId)});
+  socket.on('friend:message',data=>{messages.push({name:data.fromName,text:data.text,mine:false});renderMessages();toast('رسالة جديدة من '+data.fromName)});
+  socket.on('friend:sent',()=>toast('تم إرسال الرسالة'));
+ }catch(e){connected=false;renderRoom()}
+}
+$('saveName').onclick=()=>{
+ let n=$('nameInput').value.trim();if(!n)return toast('اكتب اسم اللاعب أولاً');
+ playerName=n;localStorage.setItem('yaso_name',n);$('profileName').textContent=n;
+ if(socket&&connected)socket.emit('player:update',{name:playerName});
+ toast('تم حفظ الاسم')
+};
+$('copyId').onclick=async()=>{try{await navigator.clipboard.writeText(myId);toast('تم نسخ ID')}catch(e){toast('ID الخاص بك: '+myId)}};
+
+$('newRoom').onclick=()=>{
+ if(!connected)return toast('السيرفر غير متصل');
+ if(roomCode)socket.emit('room:leave');
+ socket.emit('room:create',{playerId:myId,name:playerName});
+};
+$('joinRoom').onclick=()=>{
+ if(!connected)return toast('السيرفر غير متصل');
+ const code=$('joinRoomCode').value.trim();
+ if(!/^\d{6}$/.test(code))return toast('اكتب كوداً صحيحاً من 6 أرقام');
+ socket.emit('room:join',{code,playerId:myId,name:playerName});
+ $('joinRoomCode').value='';
+};
+$('copyRoom').onclick=async()=>{if(!roomCode)return toast('أنشئ غرفة أولاً');try{await navigator.clipboard.writeText(roomCode);toast('تم نسخ كود الغرفة')}catch(e){toast('كود الغرفة: '+roomCode)}};
+$('startGame').onclick=()=>{
+ if(!connected||!isHost)return toast('صاحب الغرفة فقط يمكنه بدء المباراة');
+ if(roomPlayers.length<2)return toast('لازم يكون في الغرفة لاعبان على الأقل');
+ socket.emit('room:start');
+};
+function startRound(){
+ hp=280;seconds=60;updateHp();$('gameTime').textContent=seconds;clearInterval(clock);
+ clock=setInterval(()=>{seconds--;$('gameTime').textContent=seconds;if(seconds<=0){clearInterval(clock);toast('انتهى وقت الجولة')}},1000)
+}
+function updateHp(){$('hpText').textContent=hp+' / 280';$('healthBar').style.width=(hp/280*100)+'%'}
+$('fireBtn').onclick=()=>toast('إطلاق مؤثر ليزر افتراضي!');
+$('scopeBtn').onclick=()=>{scopeOpen=!scopeOpen;$('gameScene').classList.toggle('scope-on',scopeOpen);$('scopeBtn').textContent=scopeOpen?'🔍 إغلاق السكوب':'🔍 فتح السكوب';toast(scopeOpen?'تم فتح السكوب الافتراضي':'تم إغلاق السكوب')};
+$('damageGrenade').onclick=()=>toast('قنبلة تدريب افتراضية: 100 نقطة تأثير على هدف اللعبة');
+$('smokeGrenade').onclick=()=>{
+ let s=$('smokeLayer');s.style.display='block';s.style.animation='none';void s.offsetWidth;
+ s.style.animation='smokeFade 4s forwards';toast('تم إطلاق قنبلة الدخان الافتراضية');
+ setTimeout(()=>{s.style.display='none'},4100)
+};
+$('moveLeft').onclick=()=>toast('تحركت الرؤية يساراً في النموذج');
+$('moveRight').onclick=()=>toast('تحركت الرؤية يميناً في النموذج');
+$('exitGame').onclick=()=>{
+ clearInterval(clock);
+ if(socket&&connected)socket.emit('room:leave');
+ startingRoom=false;clearRoom();showPage('roomPage');
+};
+window.addEventListener('beforeunload',()=>{if(socket&&connected)socket.emit('room:leave')});
+renderFriends();renderRequests();renderRoom();connectServer();
+</script>
+</body>
+</html>
