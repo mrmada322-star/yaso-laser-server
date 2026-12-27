@@ -1,0 +1,20 @@
+{
+  "name": "YASO LASER",
+  "short_name": "YASO LASER",
+  "description": "لعبة تدريب ليزر وغرف لعب جماعية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#061326",
+  "theme_color": "#061326",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
