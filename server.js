@@ -2,6 +2,7 @@ const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const crypto = require("crypto");
+const path = require("path");
 
 const app = express();
 const server = http.createServer(app);
@@ -16,7 +17,8 @@ const rooms = new Map();
 const players = new Map(); // playerId -> { socketId, name }
 const socketPlayers = new Map(); // socketId -> playerId
 
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
+app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
 app.get("/health", (_req, res) => res.json({ ok: true, service: "YASO LASER server" }));
 
 function makeCode() {
