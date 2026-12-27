@@ -1,0 +1,9 @@
+{
+  "appId": "com.yaso.laser",
+  "appName": "YASO LASER",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}
